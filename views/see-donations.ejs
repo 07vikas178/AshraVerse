@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>See Donations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+        }
+
+        h1 {
+            color: #007bff;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            border-bottom: 1px solid #dee2e6;
+            padding: 10px 0;
+        }
+
+        strong {
+            color: #343a40;
+        }
+
+        .buttons {
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .search-bar {
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>All Donations</h1>
+        <div class="search-bar">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search by Name, User ID, or Email"
+                onkeyup="filterDonations()"
+            />
+        </div>
+        <ul id="donation-list">
+            <% if (donations && donations.length > 0) { %>
+                <% donations.forEach((donation) => { %>
+                    <li class="donation-item">
+                        <strong>Name:</strong> <%= donation.name %><br>
+                        <strong>User Id:</strong> <%= donation.userid %><br>
+                        <strong>Mobile Number:</strong> <%= donation.mobileNumber %><br>
+                        <strong>Email Address:</strong> <%= donation.email %><br>
+                        <strong>Donation Type:</strong> <%= donation.donationType %><br>
+                        <strong>Address:</strong> <%= donation.address %><br>
+                        <strong>Message:</strong> <%= donation.message %><br>
+                        <div class="buttons">
+                            <!-- Button to download certificate -->
+                            <form action="/generate-certification" method="POST" style="display:inline;">
+                                <input type="hidden" name="userid" value="<%= donation.userid %>">
+                                <button type="submit">Download Certificate</button>
+                            </form>
+
+                            <!-- Button to email certificate -->
+                            <form action="/email-certification" method="POST" style="display:inline;">
+                                <input type="hidden" name="userid" value="<%= donation.userid %>">
+                                <button type="submit">Can I get it through Email</button>
+                            </form>
+                        </div>
+                    </li>
+                <% }); %>
+            <% } else { %>
+                <li>
+                    <p>No donations available.</p>
+                </li>
+            <% } %>
+        </ul>
+    </div>
+
+    <script>
+        function filterDonations() {
+            const input = document.getElementById("search-input").value.toLowerCase();
+            const items = document.querySelectorAll(".donation-item");
+
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                if (text.includes(input)) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
